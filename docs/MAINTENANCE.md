@@ -46,7 +46,15 @@ The harness checks all six messages at five viewport widths. It compares bytes a
 
 ### Screenshot record
 
-CAPTURE_RECORD_PENDING
+Captured in Chromium 156.0.8078.4 from [source commit](https://github.com/ryanrowe2/sha256-candidate-verification/commit/14e8452274f6c8ade2631cdba90426e237203616) ([capture run](https://github.com/ryanrowe2/sha256-candidate-verification/actions/runs/47496415369)). The browser harness rendered the local assets using its in-memory mode. All 30 message/viewport checks passed with no browser errors or external requests. The architecture SVG also rendered successfully.
+
+| Screenshot | Dimensions | SHA-256 |
+| --- | --- | --- |
+| [desktop.png](screenshots/desktop.png) | 1440 × 2993 | `4e1870dca350191ae99704e787000e25d3d6a05dac642021ef3647bc37edd41a` |
+| [digest-explorer.png](screenshots/digest-explorer.png) | 1236 × 932 | `892ec068e58ab87066e491097849d57b2b527dabea66eeb7e9cc1da998b99913` |
+| [mobile.png](screenshots/mobile.png) | 390 × 5260 | `ffcfb5084a105a9090e51e95445438768ae40eb5468f60c37ed9b8ada69e0d1d` |
+
+Browser evidence JSON SHA-256: `e7163781e1fcfc41863a271d605bf0cb22c31c026fbd3ad38a3dcad12e8a4d38`.
 
 Previous capture records are retained in Git history.
 
