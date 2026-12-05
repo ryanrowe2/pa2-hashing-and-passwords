@@ -91,10 +91,4 @@ The original 86 Python tests cover native behavior and tooling. Additional C uni
 | [tests/](tests/) | Regression tests |
 | [ci/](ci/) | Build environment and toolchain checks |
 
-## Project history
-
-Original student implementation: Ryan Rowe, UC San Diego CSE 29, October 2024. The 2026 engineering and presentation revisions were AI-assisted under my direction.
-
-This is a coursework-based exercise using local, authorized input. For password storage in real applications, use a dedicated password-hashing algorithm such as Argon2id.
-
 [Original design responses](DESIGN.md) · [Credits](CREDITS.md) · [MIT license](LICENSE) · [Release checksums](SHA256SUMS)
