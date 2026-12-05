@@ -32,7 +32,23 @@ jobs:
           set -euo pipefail
           export CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
           mkdir -p "$RUNNER_TEMP/sha256-captures"
-          python -B tests/exhibit_browser.py --screenshots "$RUNNER_TEMP/sha256-captures" | tee "$RUNNER_TEMP/sha256-captures/browser-evidence.json"
+          python -B - "$RUNNER_TEMP/sha256-captures" <<'PY' | tee "$RUNNER_TEMP/sha256-captures/browser-evidence.json"
+          import sys, runpy
+          from http.server import SimpleHTTPRequestHandler
+          original = SimpleHTTPRequestHandler.do_GET
+          def get(self):
+              print("HTTP_GET", self.path, file=sys.stderr, flush=True)
+              # Chromium requests this optional browser icon automatically.
+              # Return an explicit empty response only for the absent icon.
+              if self.path == "/favicon.ico":
+                  self.send_response(204)
+                  self.end_headers()
+                  return
+              return original(self)
+          SimpleHTTPRequestHandler.do_GET = get
+          sys.argv = ["tests/exhibit_browser.py", "--screenshots", sys.argv[1]]
+          runpy.run_path("tests/exhibit_browser.py", run_name="__main__")
+          PY
           python - <<'PY'
           import json, os
           from pathlib import Path
