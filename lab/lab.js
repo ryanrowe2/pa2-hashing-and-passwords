@@ -33,7 +33,7 @@ function render() {
   get('difference').textContent = String(diff);
   get('progress').setAttribute('aria-valuenow', String(diff));
   get('bar').style.width = `${diff / 256 * 100}%`;
-  get('comparison-note').textContent = diff === 0 ? 'Select another message to compare its reference digest with abc.' : `${diff} of 256 bit positions differ (${(diff / 256 * 100).toFixed(1)}%). This is an observation for these two fixed messages, not a statistical proof.`;
+  get('comparison-note').textContent = diff === 0 ? 'Select another message to compare its reference digest with abc.' : `${diff} of 256 bit positions differ (${(diff / 256 * 100).toFixed(1)}%).`;
   get('announcement').textContent = `${example.label}. ${example.bytes.length} input bytes. ${diff} digest bits differ from abc.`;
 }
 selector.addEventListener('change', render);
