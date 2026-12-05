@@ -26,7 +26,7 @@ CI verifies that all seven locked top-level Ubuntu packages are present in isola
 
 Both compiler jobs verify executable ownership and version, the actual resolved `libcrypto.so.3` path and runtime package, and record executable SHA-256 values and the sorted installed Debian package inventory with its fingerprint. These records identify the installed build environment. See [the full policy](../ci/TOOLCHAIN.md).
 
-The original native baseline passed [native CI](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/43725455407) and [toolchain review](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/43725455453). For later revisions, see the [current Actions runs](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions). Ubuntu-specific tests require the Ubuntu archive keyring; on another Linux distribution, missing-keyring failures are environmental and must not be suppressed or reported as passed.
+The original native baseline passed [native CI](https://github.com/ryanrowe2/sha256-candidate-verification/actions/runs/43725455407) and [toolchain review](https://github.com/ryanrowe2/sha256-candidate-verification/actions/runs/43725455453). For later revisions, see the [current Actions runs](https://github.com/ryanrowe2/sha256-candidate-verification/actions). Ubuntu-specific tests require the Ubuntu archive keyring; on another Linux distribution, missing-keyring failures are environmental and must not be suppressed or reported as passed.
 
 ## Browser lab
 
@@ -42,26 +42,26 @@ For browser testing, use Playwright with Chromium installed:
 CHROMIUM=/usr/bin/chromium python3 tests/exhibit_browser.py
 ```
 
-The harness checks all five messages at five viewport widths. It compares bytes and digests with Python's `hashlib`, checks bit counts, keyboard operation and horizontal overflow, and reports browser errors or external requests. Add `--screenshots docs/screenshots` to regenerate the images. The `--in-memory` option is available for environments that block loopback navigation.
+The harness checks all six messages at five viewport widths. It compares bytes and digests with Python's `hashlib`, checks bit counts, keyboard operation and horizontal overflow, and reports browser errors or external requests. Add `--screenshots docs/screenshots` to regenerate the images. The `--in-memory` option is available for environments that block loopback navigation.
 
 ### Screenshot record
 
-Captured in Chromium 156.0.8078.4 from [source commit](https://github.com/ryanrowe2/pa2-hashing-and-passwords/commit/5b8082a3e180079c70532bcb2caee6b054e7974b) ([capture run](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/47493856988)). The browser harness rendered the local assets using its in-memory mode. All 25 message/viewport checks passed with no browser errors or external requests. The architecture SVG also rendered successfully.
+Captured in Chromium 156.0.8078.4 from [source commit](https://github.com/ryanrowe2/sha256-candidate-verification/commit/14e8452274f6c8ade2631cdba90426e237203616) ([capture run](https://github.com/ryanrowe2/sha256-candidate-verification/actions/runs/47496415369)). The browser harness rendered the local assets using its in-memory mode. All 30 message/viewport checks passed with no browser errors or external requests. The architecture SVG also rendered successfully.
 
 | Screenshot | Dimensions | SHA-256 |
 | --- | --- | --- |
-| [desktop.png](screenshots/desktop.png) | 1440 × 1943 | `ecf44c68928702e102d83d0de6a6a75fa5d7763528baff75e821d43d2b942d37` |
-| [digest-explorer.png](screenshots/digest-explorer.png) | 1236 × 445 | `78eaffa96a1edee3d49ec0f525b0ce00665c161c8b1f60a57ce4be6a1b974f42` |
-| [mobile.png](screenshots/mobile.png) | 390 × 3359 | `0c65bcc092009c9c20dfdb6c4564a8cc63de6841dc1a599cb9b90256c5273128` |
+| [desktop.png](screenshots/desktop.png) | 1440 × 2993 | `4e1870dca350191ae99704e787000e25d3d6a05dac642021ef3647bc37edd41a` |
+| [digest-explorer.png](screenshots/digest-explorer.png) | 1236 × 932 | `892ec068e58ab87066e491097849d57b2b527dabea66eeb7e9cc1da998b99913` |
+| [mobile.png](screenshots/mobile.png) | 390 × 5260 | `ffcfb5084a105a9090e51e95445438768ae40eb5468f60c37ed9b8ada69e0d1d` |
 
-Browser evidence JSON SHA-256: `d3a8af7dc384bbd120893449085eed865eb2f548f192797b5b37b58669403670`.
+Browser evidence JSON SHA-256: `e7163781e1fcfc41863a271d605bf0cb22c31c026fbd3ad38a3dcad12e8a4d38`.
 
-The previous capture records, including dimensions, hashes and browser evidence, are retained in the [December 4 baseline](https://github.com/ryanrowe2/pa2-hashing-and-passwords/blob/77eb02abc56d302d506569d386c3b395a314e036/docs/MAINTENANCE.md#exhibit-verification).
+Previous capture records are retained in Git history.
 
 ## Release checks
 
 `SHA256SUMS` lists every tracked candidate file except itself. Run `sha256sum -c SHA256SUMS` from the repository root to verify contents. The full Git tree (including the manifest) provides a separate identity.
 
-The existing active [Protect main ruleset](https://github.com/ryanrowe2/pa2-hashing-and-passwords/rules/27086339) requires pull requests, strict up-to-date `quality (gcc)` and `quality (clang)` checks, and blocks force pushes and deletion. No bypass actors were present at the November/December 2026 baseline review. Preserve these controls, and recheck actual settings before publication. 
+The existing active [Protect main ruleset](https://github.com/ryanrowe2/sha256-candidate-verification/rules/27086339) requires pull requests, strict up-to-date `quality (gcc)` and `quality (clang)` checks, and blocks force pushes and deletion. No bypass actors were present at the November/December 2026 baseline review. Preserve these controls, and recheck actual settings before publication. 
 
-For the complete preceding README, see the [immutable baseline version](https://github.com/ryanrowe2/pa2-hashing-and-passwords/blob/ee10cc9aae5ec5d628bec412c98d185ab12b8923/README.md). Original history, [`DESIGN.md`](../DESIGN.md), [`CREDITS.md`](../CREDITS.md), and [`LICENSE`](../LICENSE) are retained.
+For the complete preceding README, see the [immutable baseline version](https://github.com/ryanrowe2/sha256-candidate-verification/blob/ee10cc9aae5ec5d628bec412c98d185ab12b8923/README.md). Original history, [`DESIGN.md`](../DESIGN.md), [`CREDITS.md`](../CREDITS.md), and [`LICENSE`](../LICENSE) are retained.

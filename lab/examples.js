@@ -13,6 +13,18 @@ const EXAMPLES = Object.freeze([
     "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
   },
   {
+    "id": "abb",
+    "label": "One-bit change",
+    "message": "abb",
+    "note": "The final byte changes from 63 to 62: one bit.",
+    "bytes": [
+      97,
+      98,
+      98
+    ],
+    "digest": "715edf8ba8729420cd4d1ce85ed61954a9f531f8c548df728c407effe839296d"
+  },
+  {
     "id": "ABC",
     "label": "Case change",
     "message": "ABC",

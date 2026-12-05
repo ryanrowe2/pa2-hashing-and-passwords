@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / "lab"
-EXPECTED = {"abc": b"abc", "ABC": b"ABC", "empty": b"", "unicode": "é".encode(), "newline": b"abc\n"}
+EXPECTED = {"abc": b"abc", "abb": b"abb", "ABC": b"ABC", "empty": b"", "unicode": "é".encode(), "newline": b"abc\n"}
 
 
 class ExhibitHTML(HTMLParser):
@@ -67,7 +67,9 @@ class ExhibitTests(unittest.TestCase):
             self.assertTrue((LAB / resource).is_file())
         self.assertIn("default-src 'none'", self.html)
         self.assertIn("form-action 'none'", self.html)
-        self.assertIn("PRECOMPUTED DIGEST", self.html)
+        self.assertIn("SHA-256 digest", self.html)
+        self.assertIn('id="matrix"', self.html)
+        self.assertIn("Inside SHA-256", self.html)
         self.assertIn("Compare SHA-256 hashes", self.html)
         self.assertNotIn("From message to digest", self.html)
         self.assertNotIn("OFFLINE EXHIBIT", self.html)

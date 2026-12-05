@@ -14,6 +14,12 @@ The target is supplied as 64 hexadecimal characters. Parsing converts each pair 
 
 The program compares the supplied string and allows one ASCII letter case change. If no match is found, the program continues reading lines. A match ends the program.
 
+## SHA-256 and the native program
+
+SHA-256 pads a message to a multiple of 512 bits with a 1 bit, zero bits and a 64-bit bit length. Each block is processed in 64 rounds using eight 32-bit working words. OpenSSL implements this operation. The C program supplies the original bytes and explicit length and compares the resulting 32 bytes to the parsed reference using `CRYPTO_memcmp`.
+
+The example `abc` has bytes `61 62 63` and a bit length of 24. Its padding begins with `80` and ends with a big-endian length field ending in `18`. The stored browser examples allow inspection of the results without introducing a second hashing implementation.
+
 ## Input and output
 
 - Each line may contain up to 1,023 bytes. The line buffer holds those bytes plus a terminating NUL.
@@ -32,9 +38,9 @@ The program reuses its fixed-size line buffer and digest storage. Memory use sta
 
 ## Browser digest explorer
 
-The lab displays five sample messages and their reference SHA-256 digests. Python's `hashlib` independently checks the stored values during testing.
+The lab displays six sample messages and their reference SHA-256 digests. Python's `hashlib` independently checks the stored values during testing.
 
-The input panel shows the UTF-8 bytes. For instance, `é` occupies two bytes, C3 A9. The output panel groups the 64 hexadecimal digits into eight blocks. To compare two digests, the JavaScript counts the set bits in their XOR. Selecting `ABC` gives 126 differing bits relative to `abc`.
+The input panel shows the UTF-8 bytes. For instance, `é` occupies two bytes, C3 A9. The output panel groups the 64 hexadecimal digits into eight blocks. To compare two digests, the JavaScript counts the set bits in their XOR. Selecting `abb` changes one input bit and 124 output bits; selecting `ABC` gives 126 differing output bits. The grid reads each digest from the most significant bit of its first hexadecimal digit to the least significant bit of its final digit.
 
 The newline example includes LF in the hashed message. The native C program instead uses LF as the line separator.
 
