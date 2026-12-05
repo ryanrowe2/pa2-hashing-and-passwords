@@ -46,13 +46,13 @@ The harness checks all five messages at five viewport widths. It compares bytes 
 
 ### Screenshot record
 
-Captured in Chromium 156.0.8078.4 from [source commit](https://github.com/ryanrowe2/pa2-hashing-and-passwords/commit/96c929da6e6b31a489996e6149488865706d84ba) ([capture run](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/47492934268)). The browser harness rendered the local assets using its in-memory mode. All 25 message/viewport checks passed with no browser errors or external requests. The architecture SVG also rendered successfully.
+Captured in Chromium 156.0.8078.4 from [source commit](https://github.com/ryanrowe2/pa2-hashing-and-passwords/commit/5b8082a3e180079c70532bcb2caee6b054e7974b) ([capture run](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/47493856988)). The browser harness rendered the local assets using its in-memory mode. All 25 message/viewport checks passed with no browser errors or external requests. The architecture SVG also rendered successfully.
 
 | Screenshot | Dimensions | SHA-256 |
 | --- | --- | --- |
-| [desktop.png](screenshots/desktop.png) | 1440 × 1993 | `38c807e9c71b057f6cd56adeaeb011b475a20838ffee3328dbba48127e9088da` |
-| [digest-explorer.png](screenshots/digest-explorer.png) | 1236 × 446 | `3919ea2e2de5cd31225b6b4f87847407043bd9a2d55cbbdae02bd4251fe5290b` |
-| [mobile.png](screenshots/mobile.png) | 390 × 3407 | `841ca59878830a5fe10090d8cd97acab32db2983090282a1fc28a53ab9f98cc4` |
+| [desktop.png](screenshots/desktop.png) | 1440 × 1943 | `ecf44c68928702e102d83d0de6a6a75fa5d7763528baff75e821d43d2b942d37` |
+| [digest-explorer.png](screenshots/digest-explorer.png) | 1236 × 445 | `78eaffa96a1edee3d49ec0f525b0ce00665c161c8b1f60a57ce4be6a1b974f42` |
+| [mobile.png](screenshots/mobile.png) | 390 × 3359 | `0c65bcc092009c9c20dfdb6c4564a8cc63de6841dc1a599cb9b90256c5273128` |
 
 Browser evidence JSON SHA-256: `d3a8af7dc384bbd120893449085eed865eb2f548f192797b5b37b58669403670`.
 

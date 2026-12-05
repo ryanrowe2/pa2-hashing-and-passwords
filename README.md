@@ -1,6 +1,6 @@
 # SHA-256 Candidate Verification in C
 
-A C program that compares candidate strings against a SHA-256 digest using OpenSSL. I originally developed it for UC San Diego's CSE 29 course in 2024 and revisited it in 2026 to improve input handling, build reliability and testing.
+A C program that compares candidate strings against a SHA-256 digest using OpenSSL.
 
 [![C build and tests](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/workflows/ci.yml/badge.svg)](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -25,7 +25,7 @@ Visit `http://127.0.0.1:8000/lab/`. The lab uses precomputed digests for its fiv
 
 ## How the C program works
 
-The program receives a target digest and reads candidate strings from standard input, one line at a time. It hashes each candidate with OpenSSL and compares the resulting 32 bytes with the target. It follows the original assignment's single-letter ASCII case-change rule.
+The program receives a target digest and reads candidate strings from standard input, one line at a time. It hashes each candidate with OpenSSL and compares the resulting 32 bytes with the target. It also checks single-letter ASCII case changes.
 
 ![Native C verification architecture](docs/architecture.svg)
 
@@ -67,7 +67,7 @@ Exit status 0 indicates a completed match or no-match result. Exit status 2 indi
 - **Error handling:** Invalid input, failed SHA-256 calls and read/write errors produce diagnostics.
 - **Build system:** Make tracks compiler and flag changes, serializes concurrent builds and replaces executables atomically.
 
-For a line of length `n`, with `a` ASCII letters, the original assignment rule uses at most `1 + a` hash evaluations. Each evaluation takes O(n) work, giving O(n²) worst-case hashing work. The fixed line limit bounds working storage independently of the number of input lines.
+For a line of length `n`, with `a` ASCII letters, the comparison rule uses at most `1 + a` hash evaluations. Each evaluation takes O(n) work, giving O(n²) worst-case hashing work. The fixed line limit bounds working storage independently of the number of input lines.
 
 ## Testing
 
@@ -91,10 +91,4 @@ The original 86 Python tests cover native behavior and tooling. Additional C uni
 | [tests/](tests/) | Regression tests |
 | [ci/](ci/) | Build environment and toolchain checks |
 
-## Project history
-
-Original student implementation: Ryan Rowe, UC San Diego CSE 29, October 2024. The 2026 engineering and presentation revisions were AI-assisted under my direction.
-
-This is a coursework-based exercise using local, authorized input. For password storage in real applications, use a dedicated password-hashing algorithm such as Argon2id.
-
-[Original design responses](DESIGN.md) · [Credits](CREDITS.md) · [MIT license](LICENSE) · [Release checksums](SHA256SUMS)
+[Credits](CREDITS.md) · [MIT license](LICENSE) · [Release checksums](SHA256SUMS)
