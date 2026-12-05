@@ -16,7 +16,7 @@ const EXAMPLES = Object.freeze([
     "id": "ABC",
     "label": "Case change",
     "message": "ABC",
-    "note": "Uppercase ASCII bytes; the digest changes.",
+    "note": "Three uppercase ASCII bytes.",
     "bytes": [
       65,
       66,
@@ -28,7 +28,7 @@ const EXAMPLES = Object.freeze([
     "id": "empty",
     "label": "Empty message",
     "message": "",
-    "note": "Zero bytes is a valid SHA-256 message.",
+    "note": "An empty byte sequence.",
     "bytes": [],
     "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
@@ -47,7 +47,7 @@ const EXAMPLES = Object.freeze([
     "id": "newline",
     "label": "Trailing LF",
     "message": "abc\n",
-    "note": "A fourth byte changes the digest.",
+    "note": "Three letters followed by a newline.",
     "bytes": [
       97,
       98,

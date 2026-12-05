@@ -33,7 +33,7 @@ function render() {
   get('difference').textContent = String(diff);
   get('progress').setAttribute('aria-valuenow', String(diff));
   get('bar').style.width = `${diff / 256 * 100}%`;
-  get('comparison-note').textContent = diff === 0 ? 'Select another message to compare its reference digest with abc.' : `${diff} of 256 bit positions differ (${(diff / 256 * 100).toFixed(1)}%).`;
+  get('comparison-note').textContent = ({abc: 'Choose another message to compare its hash with abc.', ABC: 'The same three letters in uppercase change 49.2% of the digest bits.', empty: 'An empty message still has a 256-bit SHA-256 digest.', unicode: 'SHA-256 hashes the UTF-8 bytes of é, not its visual appearance.', newline: 'Adding a single newline changes the digest even though the visible letters are the same.'})[example.id];
   get('announcement').textContent = `${example.label}. ${example.bytes.length} input bytes. ${diff} digest bits differ from abc.`;
 }
 selector.addEventListener('change', render);
