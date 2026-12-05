@@ -12,7 +12,7 @@
 
 The target is supplied as 64 hexadecimal characters. Parsing converts each pair of digits into one byte, producing a 32-byte reference digest. OpenSSL computes a SHA-256 digest from the candidate's original bytes. The comparison uses `CRYPTO_memcmp`.
 
-The original coursework's rule compares the supplied string and allows one ASCII letter case change. If no match is found, the program continues reading lines. A match ends the program.
+The program compares the supplied string and allows one ASCII letter case change. If no match is found, the program continues reading lines. A match ends the program.
 
 ## Input and output
 
@@ -26,7 +26,7 @@ A match and ordinary end of input both return exit status 0, with different outp
 
 ## Cost of the algorithm
 
-For a line containing `n` bytes and `a` ASCII letters, the coursework rule requires at most `1 + a` digest evaluations. A hash evaluation processes the line in O(n) time. Since `a ≤ n`, the worst-case hashing work is O(n²).
+For a line containing `n` bytes and `a` ASCII letters, the comparison rule requires at most `1 + a` digest evaluations. A hash evaluation processes the line in O(n) time. Since `a ≤ n`, the worst-case hashing work is O(n²).
 
 The program reuses its fixed-size line buffer and digest storage. Memory use stays bounded even when the input contains many lines.
 
@@ -40,4 +40,4 @@ The newline example includes LF in the hashed message. The native C program inst
 
 The lab uses precomputed digests rather than running the native executable. HTML, CSS and JavaScript are served locally. The selector works with a keyboard, and the page announces changes for screen readers.
 
-[Build instructions and validation](MAINTENANCE.md) · [Credits and academic history](../CREDITS.md)
+[Build instructions and validation](MAINTENANCE.md) · [Credits](../CREDITS.md)

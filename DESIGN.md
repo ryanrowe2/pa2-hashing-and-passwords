@@ -1,6 +1,6 @@
-# Original CSE 29 PA2 Design Responses (2024)
+# Original design notes (2024)
 
-**Historical coursework:** The answers below describe the original 2024 assignment, including a working-memory model that no longer matches the refactored implementation. They are preserved for provenance; see [README.md](README.md) for current architecture, performance, and behavior.
+These historical notes describe the original implementation. See [README.md](README.md) for the current architecture and behavior.
 
 ### Design Questions
 
