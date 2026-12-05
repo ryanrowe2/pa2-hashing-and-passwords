@@ -12,7 +12,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = {'abc': b'abc', 'ABC': b'ABC', 'empty': b'', 'unicode': 'é'.encode(), 'newline': b'abc\n'}
+FIXTURES = {'abc': b'abc', 'abb': b'abb', 'ABC': b'ABC', 'empty': b'', 'unicode': 'é'.encode(), 'newline': b'abc\n'}
 
 
 def main():
@@ -60,12 +60,17 @@ def main():
                 assert ''.join(page.locator('#digest span').all_text_contents()) == expected
                 assert page.locator('#bytes .byte').all_text_contents() == [f'{byte:02X}' for byte in message]
                 assert page.locator('#difference').inner_text() == str(expected_diff)
+                assert page.locator('#matrix span').count() == 256
+                actual = page.locator('#matrix span').evaluate_all('(cells) => cells.map(c => c.classList.contains("changed"))')
+                expected_matrix = [bool((int(expected,16) ^ int(hashlib.sha256(b'abc').hexdigest(),16)) & (1 << bit)) for bit in range(255,-1,-1)]
+                assert actual == expected_matrix
+                assert page.locator('#percent').inner_text() == f'{expected_diff / 256 * 100:.1f}%'
                 assert page.locator('#progress').get_attribute('aria-valuenow') == str(expected_diff)
                 assert page.locator('#bar').evaluate('(e) => e.style.width') == f'{expected_diff/256*100:g}%' or abs(float(page.locator('#bar').evaluate('(e) => e.style.width')[:-1]) - expected_diff/256*100) < .001
                 assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
-                assert page.locator('#announcement').inner_text().startswith({'abc':'ASCII','ABC':'Case','empty':'Empty','unicode':'UTF-8','newline':'Trailing'}[key])
+                assert page.locator('#announcement').inner_text().startswith({'abc':'ASCII','abb':'One-bit','ABC':'Case','empty':'Empty','unicode':'UTF-8','newline':'Trailing'}[key])
                 checks.append({'width':width,'message':key,'digest':expected,'bits_different':expected_diff,'horizontal_overflow':False})
-            page.select_option('#message', 'ABC')
+            page.select_option('#message', 'abb')
             if args.screenshots and width in (1440,390):
                 name = 'desktop' if width == 1440 else 'mobile'
                 page.screenshot(path=str(args.screenshots / f'{name}.png'), full_page=True, animations='disabled')
