@@ -29,7 +29,13 @@ The program receives a target digest and reads candidate strings from standard i
 
 ![Native C verification architecture](docs/architecture.svg)
 
-For example, the SHA-256 digest of the public sample message `abc` begins with `ba7816bf` and ends with `f20015ad`. Comparing the computed digest with that complete reference value identifies a match.
+For example, the message `abc` consists of the bytes `61 62 63` in hexadecimal. SHA-256 produces this digest:
+
+```text
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+```
+
+If those 32 digest bytes equal the supplied reference, the program reports a match.
 
 The program stops at the first match. If it reaches the end of the input, it reports that no candidate matched.
 
