@@ -42,7 +42,15 @@ For optional browser QA, use an existing Playwright installation and Chromium ex
 CHROMIUM=/usr/bin/chromium python3 tests/exhibit_browser.py
 ```
 
-The browser harness starts a loopback server, checks all five fixed messages at five viewport widths, verifies byte strings and digests against Python `hashlib`, tests bit-difference values, checks keyboard selection and horizontal overflow, and rejects browser errors or external requests. Pass `--screenshots docs/screenshots` to regenerate the three screenshot exhibits. Where managed browser policy disallows local URL navigation, `--in-memory` renders the same source assets with hash-allowlisted inline resources. The current screenshots were obtained using that in-memory mode. It does not certify ordinary file/HTTP navigation or the external-resource form of the CSP; run the normal loopback mode in an environment permitting local navigation for that check.
+The browser harness starts a loopback server, checks all five fixed messages at five viewport widths, verifies byte strings and digests against Python `hashlib`, tests bit-difference values, checks keyboard selection and horizontal overflow, and rejects browser errors or external requests. Pass `--screenshots docs/screenshots` to regenerate the three screenshot exhibits. Where managed browser policy disallows local URL navigation, `--in-memory` renders the same source assets with hash-allowlisted inline resources. The original screenshots were obtained using in-memory mode. The December 4, 2026 presentation revision was captured over loopback HTTP in Chromium 156.0.8078.4 from source commit `b5b5bfa275eae04c55c04b24669e1d09e43f355c` ([capture run 47465383435](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/47465383435)). The temporary test server returned HTTP 204 for Chromium's automatically requested, absent favicon; the browser harness and all other HTTP responses and assertions were unchanged. All 25 message/viewport checks passed, with no browser errors or external requests.
+
+| Screenshot | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| [Desktop](screenshots/desktop.png) | 1440 × 2109 | 557,719 | `e0114d18482f4bc1aba9569a0e0086eecf84cfe1278bd858f090a8565d3f7c82` |
+| [Digest explorer](screenshots/digest-explorer.png) | 1236 × 508 | 99,809 | `e3c237c94cd1cdffa8b7f49cae830e9ceed23ffcf25f708f64faed73e971af47` |
+| [Mobile](screenshots/mobile.png) | 390 × 3800 | 375,973 | `fffbdd0d9226566804d21ea3ea5c8ea75b42f6d73b03b094f040542047c06867` |
+
+The capture archive (artifact 15908846517) has SHA-256 `44d446d249ce868196de5563c8feb85697adf8b633254a83557a7ed271b40a91`. Its browser evidence JSON has SHA-256 `b40ccb288f93ae775ce63076422e913eaea8fc97fcff917fa5a198b0efc126ad`. All three PNGs were visually reviewed and independently matched to their recorded SHA-256 and Git blob identities. The original capture record is retained in the preceding Git revision.
 
 ## Release integrity and repository settings
 
