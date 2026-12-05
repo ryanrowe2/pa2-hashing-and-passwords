@@ -2,7 +2,7 @@
 
 Explore how SHA-256 turns bytes into a 256-bit digital fingerprint, then examine a native C program that uses OpenSSL to compare a message with a reference digest.
 
-[![C build and tests](https://github.com/ryanrowe2/sha256-candidate-verification/actions/workflows/ci.yml/badge.svg)](https://github.com/ryanrowe2/sha256-candidate-verification/actions/workflows/ci.yml)
+[![C build and tests](https://github.com/ryanrowe2/sha256-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ryanrowe2/sha256-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## 1. Digest explorer
@@ -90,7 +90,7 @@ make CC=clang SANITIZE=1 test
 
 The tests cover digest parsing, input boundaries, native results, cryptographic failure handling, build configuration and the browser's educational examples.
 
-[Current CI](https://github.com/ryanrowe2/sha256-candidate-verification/actions) · [Maintenance](docs/MAINTENANCE.md) · [Toolchain](ci/TOOLCHAIN.md)
+[Current CI](https://github.com/ryanrowe2/sha256-lab/actions) · [Maintenance](docs/MAINTENANCE.md) · [Toolchain](ci/TOOLCHAIN.md)
 
 ## 10. Source and documentation
 

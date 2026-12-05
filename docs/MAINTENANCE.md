@@ -26,7 +26,7 @@ CI verifies that all seven locked top-level Ubuntu packages are present in isola
 
 Both compiler jobs verify executable ownership and version, the actual resolved `libcrypto.so.3` path and runtime package, and record executable SHA-256 values and the sorted installed Debian package inventory with its fingerprint. These records identify the installed build environment. See [the full policy](../ci/TOOLCHAIN.md).
 
-The original native baseline passed [native CI](https://github.com/ryanrowe2/sha256-candidate-verification/actions/runs/43725455407) and [toolchain review](https://github.com/ryanrowe2/sha256-candidate-verification/actions/runs/43725455453). For later revisions, see the [current Actions runs](https://github.com/ryanrowe2/sha256-candidate-verification/actions). Ubuntu-specific tests require the Ubuntu archive keyring; on another Linux distribution, missing-keyring failures are environmental and must not be suppressed or reported as passed.
+The original native baseline passed [native CI](https://github.com/ryanrowe2/sha256-lab/actions/runs/43725455407) and [toolchain review](https://github.com/ryanrowe2/sha256-lab/actions/runs/43725455453). For later revisions, see the [current Actions runs](https://github.com/ryanrowe2/sha256-lab/actions). Ubuntu-specific tests require the Ubuntu archive keyring; on another Linux distribution, missing-keyring failures are environmental and must not be suppressed or reported as passed.
 
 ## Browser lab
 
@@ -46,7 +46,7 @@ The harness checks all six messages at five viewport widths. It compares bytes a
 
 ### Screenshot record
 
-Captured in Chromium 156.0.8078.4 from [source commit](https://github.com/ryanrowe2/sha256-candidate-verification/commit/14e8452274f6c8ade2631cdba90426e237203616) ([capture run](https://github.com/ryanrowe2/sha256-candidate-verification/actions/runs/47496415369)). The browser harness rendered the local assets using its in-memory mode. All 30 message/viewport checks passed with no browser errors or external requests. The architecture SVG also rendered successfully.
+Captured in Chromium 156.0.8078.4 from [source commit](https://github.com/ryanrowe2/sha256-lab/commit/14e8452274f6c8ade2631cdba90426e237203616) ([capture run](https://github.com/ryanrowe2/sha256-lab/actions/runs/47496415369)). The browser harness rendered the local assets using its in-memory mode. All 30 message/viewport checks passed with no browser errors or external requests. The architecture SVG also rendered successfully.
 
 | Screenshot | Dimensions | SHA-256 |
 | --- | --- | --- |
@@ -62,6 +62,6 @@ Previous capture records are retained in Git history.
 
 `SHA256SUMS` lists every tracked candidate file except itself. Run `sha256sum -c SHA256SUMS` from the repository root to verify contents. The full Git tree (including the manifest) provides a separate identity.
 
-The existing active [Protect main ruleset](https://github.com/ryanrowe2/sha256-candidate-verification/rules/27086339) requires pull requests, strict up-to-date `quality (gcc)` and `quality (clang)` checks, and blocks force pushes and deletion. No bypass actors were present at the November/December 2026 baseline review. Preserve these controls, and recheck actual settings before publication. 
+The existing active [Protect main ruleset](https://github.com/ryanrowe2/sha256-lab/rules/27086339) requires pull requests, strict up-to-date `quality (gcc)` and `quality (clang)` checks, and blocks force pushes and deletion. No bypass actors were present at the November/December 2026 baseline review. Preserve these controls, and recheck actual settings before publication. 
 
-For the complete preceding README, see the [immutable baseline version](https://github.com/ryanrowe2/sha256-candidate-verification/blob/ee10cc9aae5ec5d628bec412c98d185ab12b8923/README.md). Original history, [`DESIGN.md`](../DESIGN.md), [`CREDITS.md`](../CREDITS.md), and [`LICENSE`](../LICENSE) are retained.
+For the complete preceding README, see the [immutable baseline version](https://github.com/ryanrowe2/sha256-lab/blob/ee10cc9aae5ec5d628bec412c98d185ab12b8923/README.md). Original history, [`DESIGN.md`](../DESIGN.md), [`CREDITS.md`](../CREDITS.md), and [`LICENSE`](../LICENSE) are retained.
