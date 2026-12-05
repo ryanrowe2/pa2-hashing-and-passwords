@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <openssl/sha.h>
 
-/* Preserve the assignment's bounded, line-oriented input model. */
+/* Bounded, line-oriented input model. */
 #define PWCRACK_MAX_CANDIDATE_BYTES 1023u
 
 /* Return 1 only for exactly 64 valid ASCII hexadecimal characters.

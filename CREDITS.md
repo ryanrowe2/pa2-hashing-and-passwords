@@ -1,10 +1,9 @@
-# Credits and provenance
+# Credits
 
-- **Original student implementation (October 2024):** Ryan Rowe, UC San Diego CSE 29, PA2 — Hashing and Passwords.
-- **Original assignment text:** UC San Diego CSE 29 course staff; original specification remains available in the commit history.
-- **2026 engineering refinement:** AI-assisted refactor of input validation, source organization, build and verification tooling, and documentation under the repository owner's direction. New code and tests are independently inspectable.
-- **External dependency:** OpenSSL provides SHA-256 and CRYPTO_memcmp through libcrypto.
+- **Ryan Rowe:** Original implementation, October 2024.
+- **2026 revisions:** AI-assisted engineering and presentation updates under the repository owner's direction.
+- **OpenSSL:** SHA-256 and CRYPTO_memcmp through libcrypto.
 
-The original code and assignment history are preserved. This refactor does not represent a 2024 course submission or a production password-security implementation.
+*Origin: UC San Diego CSE 29, PA2 (October 2024). The original specification is credited to the course staff and retained in Git history.*
 
-The MIT License covers the repository author's code and documentation, including the subsequent refactor. It does not license third-party course assignment materials or OpenSSL.
+The MIT License covers author-owned code and documentation. Third-party materials and OpenSSL retain their respective rights. This project is intended for local, authorized input. For real password storage, use a dedicated password-hashing algorithm such as Argon2id.

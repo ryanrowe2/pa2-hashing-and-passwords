@@ -46,15 +46,7 @@ The harness checks all five messages at five viewport widths. It compares bytes 
 
 ### Screenshot record
 
-Captured in Chromium 156.0.8078.4 from [source commit](https://github.com/ryanrowe2/pa2-hashing-and-passwords/commit/96c929da6e6b31a489996e6149488865706d84ba) ([capture run](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/47492934268)). The browser harness rendered the local assets using its in-memory mode. All 25 message/viewport checks passed with no browser errors or external requests. The architecture SVG also rendered successfully.
-
-| Screenshot | Dimensions | SHA-256 |
-| --- | --- | --- |
-| [desktop.png](screenshots/desktop.png) | 1440 × 1993 | `38c807e9c71b057f6cd56adeaeb011b475a20838ffee3328dbba48127e9088da` |
-| [digest-explorer.png](screenshots/digest-explorer.png) | 1236 × 446 | `3919ea2e2de5cd31225b6b4f87847407043bd9a2d55cbbdae02bd4251fe5290b` |
-| [mobile.png](screenshots/mobile.png) | 390 × 3407 | `841ca59878830a5fe10090d8cd97acab32db2983090282a1fc28a53ab9f98cc4` |
-
-Browser evidence JSON SHA-256: `d3a8af7dc384bbd120893449085eed865eb2f548f192797b5b37b58669403670`.
+CAPTURE_RECORD_PENDING
 
 The previous capture records, including dimensions, hashes and browser evidence, are retained in the [December 4 baseline](https://github.com/ryanrowe2/pa2-hashing-and-passwords/blob/77eb02abc56d302d506569d386c3b395a314e036/docs/MAINTENANCE.md#exhibit-verification).
 
