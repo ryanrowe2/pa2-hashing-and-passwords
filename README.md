@@ -14,7 +14,7 @@ A compact native C program that verifies locally supplied synthetic or authorize
 
 [Complete desktop exhibit](docs/screenshots/desktop.png) · [Mobile exhibit](docs/screenshots/mobile.png) · [Architecture](docs/ARCHITECTURE.md) · [Maintenance](docs/MAINTENANCE.md)
 
-The dependency-free exhibit uses five fixed educational messages to visualize UTF-8 bytes, hexadecimal digest groups, and bit differences. It is an educational companion, not a browser port of the C program: reference digests are precomputed, the browser calculates bit differences, and no arbitrary targets or candidate searches are available.
+The dependency-free exhibit uses five fixed educational messages to visualize UTF-8 bytes, hexadecimal digest groups, and bit differences. The exhibit uses precomputed reference digests and calculates bit differences locally.
 
 To open it locally, serve the repository over loopback using the Python standard library:
 
@@ -63,7 +63,7 @@ make CC=clang SANITIZE=1 test
 
 The original 86 Python tests and native unit/fault-injection suites remain intact. The exhibit adds independent fixed-vector and structural checks to the existing Python discovery path. Optional browser QA uses test-only Playwright and Chromium; see [maintenance](docs/MAINTENANCE.md).
 
-**Historical native certification:** [run 43725455407](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/43725455407) at [commit ee10cc9](https://github.com/ryanrowe2/pa2-hashing-and-passwords/commit/ee10cc9aae5ec5d628bec412c98d185ab12b8923) recorded 86/86 Python tests passing under GCC, Clang, and Clang with ASan/UBSan (258 executions), with C tests and the applicable analysis and provenance checks passing. [Toolchain review run 43725455453](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/43725455453) also passed. These are baseline results; consult current Actions runs for later revisions.
+**Native CI results:** [run 43725455407](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/43725455407) at [commit ee10cc9](https://github.com/ryanrowe2/pa2-hashing-and-passwords/commit/ee10cc9aae5ec5d628bec412c98d185ab12b8923) recorded 86/86 Python tests passing under GCC, Clang, and Clang with ASan/UBSan (258 executions), with C tests and the applicable analysis and provenance checks passing. [Toolchain review run 43725455453](https://github.com/ryanrowe2/pa2-hashing-and-passwords/actions/runs/43725455453) also passed. These are baseline results; consult current Actions runs for later revisions.
 
 ## Computational model
 
@@ -77,7 +77,7 @@ For a candidate of length `n` bytes containing `a` ASCII alphabetic bytes, the o
 | [`lab/`](lab/) | Offline educational exhibit |
 | [`tests/`](tests/) | Native regression suites and exhibit QA |
 | [`ci/`](ci/) | Toolchain locks, provenance checks, and update policy |
-| [`docs/`](docs/) | Architecture, maintenance, and authentic visual exhibits |
+| [`docs/`](docs/) | Architecture, maintenance, and screenshots |
 | [`SHA256SUMS`](SHA256SUMS) | Release content integrity manifest (excluding itself) |
 
 ## Provenance and responsible use
